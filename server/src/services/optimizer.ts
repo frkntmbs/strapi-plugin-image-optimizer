@@ -1,6 +1,6 @@
 import fs from 'fs';
 import { join } from 'path';
-import sharp from 'sharp';
+import sharp, { type Metadata, type OutputInfo, type Sharp } from 'sharp';
 import { file as fileUtils } from '@strapi/utils';
 import type { Core } from '@strapi/strapi';
 import { type OptimizationMode, type OptimizationSettings } from '../constants';
@@ -28,7 +28,7 @@ interface UploadFile {
 
 const getMetadata = async (file: UploadFile) => {
   if (!file.filepath) {
-    return new Promise<sharp.Metadata>((resolve, reject) => {
+    return new Promise<Metadata>((resolve, reject) => {
       const pipeline = sharp();
       pipeline.metadata().then(resolve).catch(reject);
       file.getStream?.().pipe(pipeline);
@@ -55,9 +55,9 @@ const buildOutputPath = (file: UploadFile, suffix: string) => {
 };
 
 const applyResize = (
-  transformer: sharp.Sharp,
+  transformer: Sharp,
   settings: OptimizationSettings,
-  metadata: sharp.Metadata
+  metadata: Metadata
 ) => {
   const targetWidth = settings.maxWidth;
   const targetHeight = settings.maxHeight;
@@ -78,7 +78,7 @@ const applyResize = (
 };
 
 const applyTransform = (
-  transformer: sharp.Sharp,
+  transformer: Sharp,
   format: string | undefined,
   mode: OptimizationMode,
   settings: OptimizationSettings
@@ -119,7 +119,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
 
     const originalSize = metadata.size ?? file.sizeInBytes ?? 0;
     const outputPath = buildOutputPath(file, mode === 'webp' ? 'webp' : 'optimized');
-    let newInfo: sharp.OutputInfo | undefined;
+    let newInfo: OutputInfo | undefined;
 
     const createTransformer = () => {
       if (!file.filepath) {

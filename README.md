@@ -73,7 +73,7 @@ flowchart LR
 ## Requirements
 
 - [Strapi](https://strapi.io) **5.x**
-- Node.js **20–24**
+- Node.js **20.9–24**
 - `@strapi/plugin-upload` (included with Strapi)
 
 ## Installation
@@ -180,7 +180,7 @@ Assign these in **Settings → Administration panel → Roles** for each admin r
 This plugin is designed for **Strapi 5**.
 
 - Strapi **5.x**
-- Node.js **20–24**
+- Node.js **20.9–24**
 - `@strapi/plugin-upload` (included with Strapi)
 
 ## Security and privacy
